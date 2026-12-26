@@ -7,7 +7,7 @@ from django.conf import settings
 from .models import product, monthlydeal, logo,contactforms
 from django.contrib import messages
 from google import genai
-from google.genai.errors import ServerError
+from google.genai.errors import ServerError,ClientError
 
 from pathlib import Path
 from pypdf import PdfReader
@@ -15,6 +15,12 @@ from pypdf import PdfReader
 import os
 import time
 
+from dotenv import load_dotenv
+import os
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+load_dotenv(BASE_DIR / ".env")
 
 # -----------------------------
 # WEBSITE PAGE VIEWS
@@ -125,7 +131,7 @@ def chatbot_api(request):
         )
 
     # Get Gemini API key
-    api_key = os.environ.get("GOOGLE_API_KEY")
+    api_key = os.environ.get("GEMINI_API_KEY")
 
     if not api_key:
         return JsonResponse(
@@ -187,7 +193,7 @@ def chatbot_api(request):
 
             try:
                 response = client.models.generate_content(
-                    model="gemini-3.8-flash",
+                    model="gemini-flash-lite-latest",
                     contents=(
                         "You are a helpful customer support assistant "
                         "for the Frutika website.\n\n"
