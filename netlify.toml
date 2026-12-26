@@ -1,0 +1,11 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+[build]
+  command = "python -m pip install -r requirements.txt && python -m netlify.render_storefront"
+  publish = "dist"
+
+[build.environment]
+  PYTHON_VERSION = "3.14.3"
+
+[functions.chatbot]
+  included_files = ["knowledge/frutika_info.pdf"]
