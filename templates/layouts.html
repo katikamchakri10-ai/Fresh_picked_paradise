@@ -343,7 +343,7 @@
   </div>
 
   <form id="ai-chat-form">
-    {% csrf_token %}
+    {% if not request.netlify_export %}{% csrf_token %}{% endif %}
     <input
       id="ai-chat-input"
       type="text"
@@ -388,7 +388,7 @@
     event.preventDefault();
 
     const question = chatInput.value.trim();
-	const formData = new FormData(chatForm);
+    const formData = new FormData(chatForm);
     if (!question) return;
 
     addMessage(question, "user");
@@ -401,8 +401,6 @@
     const waitingMessage = addMessage("Thinking...", "bot");
 
     try {
-     
-
       const response = await fetch(
         "{% url 'chatbot_api' %}",
         {
@@ -413,6 +411,11 @@
           }
         }
       );
+
+      if (response.status === 429) {
+        waitingMessage.textContent = "Too many questions. Please try again in a minute.";
+        return;
+      }
 
       const data = await response.json();
 

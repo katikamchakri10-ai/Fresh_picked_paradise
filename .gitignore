@@ -13,6 +13,8 @@ __pycache__/
 venv/
 env/
 .venv/
+node_modules/
+dist/
 
 # Django
 *.log

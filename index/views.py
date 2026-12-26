@@ -53,8 +53,6 @@ def news(request):
 
 
 def contact(request):
-     print("CONTACT VIEW FILE:", __file__)
-
      if request.method=="POST":
         name=request.POST.get("name","").strip()
         email=request.POST.get("email","").strip()
